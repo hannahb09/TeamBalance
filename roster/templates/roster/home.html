@@ -153,7 +153,58 @@
         </h3>
 
     {% endif %}
-    {% if has_saved_team %}
+</form>
+<h3>Player Batting Stats</h3>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label for="player_id">Select Player:</label>
+
+    <select name="player_id" id="player_id" required>
+        <option value="">Select a player</option>
+
+        {% for player in result.roster %}
+            <option value="{{ player.playerID }}">
+                {{ player.playerID }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <button type="submit" name="action" value="player_stats">
+        View Batting Stats
+    </button>
+</form>
+{% if selected_players_stats %}
+    <h3>Batting Stats</h3>
+
+    {% for player in selected_players_stats %}
+        
+        <h4>Batting Stats for {{ player.playerID }}</h4>
+
+        <p>Year: {{ player.yearID }}</p>
+
+        <table border="1">
+            <tr>
+                <th>Stat</th>
+                <th>Value</th>
+            </tr>
+
+            {% for stat in player.stats %}
+                <tr>
+                    <td>{{ stat.name }}</td>
+                    <td>{{ stat.value }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+
+        <br>
+        {% endfor %}
+    {% endif %}
+
+{% if has_saved_team %}
         <form method="POST">
             {% csrf_token %}
 
@@ -162,7 +213,5 @@
             </button>
         </form>
     {% endif %}
-
-</form>
 </body>
 </html>

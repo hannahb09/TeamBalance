@@ -171,3 +171,49 @@ def calculate_win_loss(roster, batting_file, teams_file):
         "suggested_wins": suggested_wins,
         "suggested_losses": suggested_losses
     }
+# Function to get a selected player's batting stats
+def search_player(batting_file, player_id, selected_year):
+    batting_stats = {}
+
+    with open(batting_file, newline="", encoding="utf-8") as file:
+        reader = csv.DictReader(file)
+
+        for row in reader:
+            if (
+                row["playerID"] == player_id
+                and int(row["yearID"]) == int(selected_year)
+            ):
+                if not batting_stats:
+                    batting_stats = {
+                        "playerID": player_id,
+                        "yearID": selected_year,
+                        "G": 0,
+                        "AB": 0,
+                        "R": 0,
+                        "H": 0,
+                        "2B": 0,
+                        "3B": 0,
+                        "HR": 0,
+                        "RBI": 0,
+                        "SB": 0,
+                        "CS": 0,
+                        "BB": 0,
+                        "SO": 0,
+                        "IBB": 0,
+                        "HBP": 0,
+                        "SH": 0,
+                        "SF": 0,
+                        "GIDP": 0
+                    }
+
+                for stat in [
+                    "G", "AB", "R", "H", "2B", "3B", "HR",
+                    "RBI", "SB", "CS", "BB", "SO", "IBB",
+                    "HBP", "SH", "SF", "GIDP"
+                ]:
+                    batting_stats[stat] += int(row[stat] or 0)
+
+    if not batting_stats:
+        return {"error": "No batting stats found for this player."}
+
+    return batting_stats
