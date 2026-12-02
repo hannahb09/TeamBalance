@@ -20,14 +20,39 @@
         {% csrf_token %}
 
         <label for="team">MLB Team:</label>
-        <input
-            type="text"
-            id="team"
-            name="team"
-            placeholder="Example: NYA"
-            required
-        >
-
+        <select name="team" id="team" required>
+    <option value="">Select a team</option>
+    <option value="ARI">Arizona Diamondbacks</option>
+    <option value="ATL">Atlanta Braves</option>
+    <option value="BAL">Baltimore Orioles</option>
+    <option value="BOS">Boston Red Sox</option>
+    <option value="CHN">Chicago Cubs</option>
+    <option value="CHA">Chicago White Sox</option>
+    <option value="CIN">Cincinnati Reds</option>
+    <option value="CLE">Cleveland Guardians</option>
+    <option value="COL">Colorado Rockies</option>
+    <option value="DET">Detroit Tigers</option>
+    <option value="HOU">Houston Astros</option>
+    <option value="KCA">Kansas City Royals</option>
+    <option value="LAA">Los Angeles Angels</option>
+    <option value="LAN">Los Angeles Dodgers</option>
+    <option value="MIA">Miami Marlins</option>
+    <option value="MIL">Milwaukee Brewers</option>
+    <option value="MIN">Minnesota Twins</option>
+    <option value="NYA">New York Yankees</option>
+    <option value="NYN">New York Mets</option>
+    <option value="OAK">Oakland Athletics</option>
+    <option value="PHI">Philadelphia Phillies</option>
+    <option value="PIT">Pittsburgh Pirates</option>
+    <option value="SDN">San Diego Padres</option>
+    <option value="SEA">Seattle Mariners</option>
+    <option value="SFN">San Francisco Giants</option>
+    <option value="SLN">St. Louis Cardinals</option>
+    <option value="TBA">Tampa Bay Rays</option>
+    <option value="TEX">Texas Rangers</option>
+    <option value="TOR">Toronto Blue Jays</option>
+    <option value="WAS">Washington Nationals</option>
+</select>
         <br><br>
 
         <label for="year">Season Year:</label>

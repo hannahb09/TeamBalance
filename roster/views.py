@@ -6,6 +6,12 @@ from django.http import HttpResponse
 from grouping import make_random_team, calculate_win_loss, search_player
 
 def home(request):
+    if request.method == "GET":
+        request.session.pop("roster", None)
+        request.session.pop("team_result", None)
+        request.session.pop("win_result", None)
+        request.session.pop("selected_players_stats", None)
+
     result = request.session.get("team_result")
     error = None
     win_result = request.session.get("win_result")
