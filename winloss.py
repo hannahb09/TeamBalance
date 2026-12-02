@@ -85,3 +85,137 @@ print(f"Suggested Win Percentage for {team_id} in {selected_year}: {win_percenta
 suggested_wins = round(win_percentage * 162)
 suggested_losses = 162 - suggested_wins
 print(f"Suggested Record: {suggested_wins}-{suggested_losses}")
+
+
+# Search for a player's batting statistics.
+def search_player(batting_file, player_id, selected_year):
+    batting_stats = {}
+
+    with open(batting_file, newline="", encoding="utf-8") as file:
+        reader = csv.DictReader(file)
+
+        for row in reader:
+            if (
+                row["playerID"] == player_id
+                and int(row["yearID"]) == int(selected_year)
+            ):
+                if not batting_stats:
+                    batting_stats = {
+                        "playerID": player_id,
+                        "yearID": selected_year,
+                        "G": 0,
+                        "AB": 0,
+                        "R": 0,
+                        "H": 0,
+                        "2B": 0,
+                        "3B": 0,
+                        "HR": 0,
+                        "RBI": 0,
+                        "SB": 0,
+                        "CS": 0,
+                        "BB": 0,
+                        "SO": 0,
+                        "IBB": 0,
+                        "HBP": 0,
+                        "SH": 0,
+                        "SF": 0,
+                        "GIDP": 0
+                    }
+
+                for stat in [
+                    "G", "AB", "R", "H", "2B", "3B", "HR",
+                    "RBI", "SB", "CS", "BB", "SO", "IBB",
+                    "HBP", "SH", "SF", "GIDP"
+                ]:
+                    batting_stats[stat] += int(row[stat] or 0)
+
+    if not batting_stats:
+        return {"error": "No batting stats found for this player."}
+
+    return batting_stats
+
+
+# Create a separate file for selected player statistics.
+stats_file = "SelectedTeamStats.csv"
+
+stats_fieldnames = [
+    "playerID", "yearID", "G", "AB", "R", "H",
+    "2B", "3B", "HR", "RBI", "SB", "CS",
+    "BB", "SO", "IBB", "HBP", "SH", "SF", "GIDP"
+]
+
+# Load previously selected player statistics.
+player_stats = {}
+
+try:
+    with open(stats_file, newline="", encoding="utf-8") as file:
+        reader = csv.DictReader(file)
+
+        for row in reader:
+            player_stats[row["playerID"]] = row
+
+except FileNotFoundError:
+    pass
+
+
+# Ask for players until the user is done.
+while True:
+
+    player_id = input("\nEnter a player ID: ").strip()
+
+    if not player_id:
+        print("Please enter a player ID.")
+
+    else:
+        # Search for the player's previous-year statistics.
+        stats = search_player(
+            "Batting.csv",
+            player_id,
+            previous_year
+        )
+
+        if "error" in stats:
+            print(stats["error"])
+
+        else:
+            # Display the statistics in the terminal.
+            print(
+                f"\nBatting Statistics for {player_id} "
+                f"({previous_year}):"
+            )
+
+            for stat, value in stats.items():
+                print(f"{stat}: {value}")
+
+            # Save only the player searched for.
+            player_stats[player_id] = stats
+
+            with open(
+                stats_file,
+                "w",
+                newline="",
+                encoding="utf-8"
+            ) as file:
+
+                writer = csv.DictWriter(
+                    file,
+                    fieldnames=stats_fieldnames
+                )
+
+                writer.writeheader()
+                writer.writerows(player_stats.values())
+
+            print(
+                f"\n{player_id}'s statistics saved to "
+                f"{stats_file}."
+            )
+
+    # Ask whether the user wants to search for another player.
+    choice = input(
+        "\nAre you done adding players? (yes/no): "
+    ).strip().lower()
+
+    if choice == "yes":
+        print("\nFinished searching for players.")
+        break
+
