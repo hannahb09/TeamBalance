@@ -96,8 +96,8 @@ for player in team:
     total_salary += int(player["salary"])
 print(f"Total Team Cost of {team_id}: {total_salary}")
 
-if total_salary < 171200000:
-    print(f"Team has not hit salary floor. Amount remaining: ${171200000 - total_salary:,}")
+# if total_salary < 171200000:
+#     print(f"Team has not hit salary floor. Amount remaining: ${171200000 - total_salary:,}")
     # add_player = input("Would you like to add another player? (yes/no): ").lower()
     # if add_player == "yes":
     #     position = input("Enter the position you want (P, C, 1B, 2B, 3B, SS, OF): ").upper()
@@ -137,8 +137,8 @@ if total_salary < 171200000:
     #     print("No additional players found at that position.")
         
 
-if total_salary > 245300000:
-    print(f"Team has exceeded salary cap. Amount over: ${total_salary - 245300000:,}")
+# if total_salary > 245300000:
+#     print(f"Team has exceeded salary cap. Amount over: ${total_salary - 245300000:,}")
 
 # Save team as a CSV file.
 with open("SelectedTeam.csv", "w", newline="", encoding="utf-8") as file:
