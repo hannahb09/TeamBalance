@@ -4,6 +4,7 @@ import csv
 salaries = {}
 fielding = {}
 people = {}
+existing_combined = {}
 
 # Read Salaries.csv
 with open("Salaries.csv", newline="", encoding="utf-8") as file:
@@ -47,7 +48,25 @@ with open("People.csv", newline="", encoding="utf-8") as file:
             "nameLast": row["nameLast"]
         }
 
-# Create the combined file
+# Read Combined.csv to get existing combined data
+with open("Combined.csv", newline="", encoding="utf-8") as file:
+    reader = csv.DictReader(file)
+
+    for row in reader:
+        player_id = row["playerID"]
+        year = row["yearID"]
+
+        existing_combined[(player_id, year)] = {
+            "playerID": row["playerID"],
+            "nameFirst": row["nameFirst"],
+            "nameLast": row["nameLast"],
+            "yearID": row["yearID"],
+            "teamID": row["teamID"],
+            "POS": row["POS"],
+            "salary": row["salary"]
+        }
+
+# Update existing Combined.csv data with player data from Fielding.csv and Salaries.csv
 with open("Combined.csv", "w", newline="", encoding="utf-8") as file:
     fieldnames = [
         "playerID",
@@ -82,4 +101,4 @@ with open("Combined.csv", "w", newline="", encoding="utf-8") as file:
             })
 
 
-print("Combined.csv created!")
+print("Combined.csv updated!")
