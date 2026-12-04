@@ -3,9 +3,8 @@
 # Website version: https://teambalance-3wkh.onrender.com/
  
 # Local version:
-## run grouping: python grouping.py    
+# Requirments: Have Python installed 
+## To be able to make a defensive roster of 9 run grouping: python grouping.py    
 ## teams to pick from: ANA, ARI, ATH, ATL, BAL, BOS, CAL, CHA, CHN, CIN, CLE, COL, DET, FLO, HOU, KCA, LAA, LAN, MIA, MIL, MIN, ML4, MON, NYA, NYN, OAK, PHI, PIT, SDN, SEA, SFN, SLN, TBA, TEX, TOR, WAS
 
-## To combine fielding, salary, batting runs and player name to have salaries run: python fieldingsalary.py 
-
-## To run command to get win loss score run: python winloss.py
+## To get win loss score of roster run and the stats of players: python winloss.py
